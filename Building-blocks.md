@@ -52,4 +52,28 @@ C’s ... or JavaScript’s arguments.
 
 
 
-***
+# Function visibility
+
+When you define a function using the def macro, the function is made public: it can
+be called by anyone else. In Elixir terminology, it’s said that the function is exported.
+You can also use the defp macro to make the function private. A private function can
+be used only inside the module it’s defined in. 
+
+```elixir
+defmodule TestPrivate do
+def double(a) do
+sum(a, a)
+end
+defp sum(a, b) do
+a + b
+end
+end
+```
+# Module attributes
+The purpose of module attributes is twofold: they can be used as compile-time con-
+stants, and you can register any attribute, which can be then queried in runtime
+
+
+```elixir
+
+
