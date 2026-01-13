@@ -36,9 +36,11 @@ having its own implementation.
 You can set the defaults for any combination of arguments:
 
 ```elixir
-require 'redcarpet'
-markdown = Redcarpet.new("Hello World!")
-puts markdown.to_html
+defmodule MyModule do
+def fun(a, b \\ 1, c, d \\ 2) do
+a + b + c + d
+end
+end
 ```
 
 Always keep in mind that default values generate multiple functions of the same name
