@@ -76,4 +76,58 @@ stants, and you can register any attribute, which can be then queried in runtime
 
 ```elixir
 
+iex(1)> defmodule Circle do
+@pi 3.14159
+def area(r), do: r*r*@pi
+def circumference(r), do: 2*r*@pi
+end
+iex(2)> Circle.area(1)
+3.14159
+iex(3)> Circle.circumference(1)
+6.28318
+```
+
+Moreover, an attribute can be registered, which means it will be stored in the gener-
+ated binary and can be accessed in runtime. Elixir registers some module attributes
+by default. For example, the attributes @moduledoc and @doc can be used to provide
+documentation for modules and functions:
+
+
+```elixir
+defmodule Circle do
+@moduledoc "Implements basic circle functions"
+@pi 3.14159
+@doc "Computes the area of a circle"
+def area(r), do: r*r*@pi
+@doc "Computes the circumference of a circle"
+def circumference(r), do: 2*r*@pi
+end
+```
+
+
+# TYPE SPECIFICATIONS
+
+Type specifications (often called typespecs) are another important feature based on
+attributes. 
+
+```elixir
+defmodule Circle do
+@pi 3.14159
+@spec area(number) :: number
+def area(r), do: r*r*@pi
+@spec circumference(number) :: number
+def circumference(r), do: 2*r*@pi
+end
+```
+Here you use the @spec attribute to indicate that both functions accept and return a
+number.
+
+
+# Atoms
+Atoms are literal named constants. They’re similar to symbols in Ruby or enumera-
+tions in C/C++. Atom constants start with a colon character, followed by a combina-
+tion of alphanumerics and/or underscore characters:
+:an_atom
+:another_atom
+
 
