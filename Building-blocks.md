@@ -35,11 +35,11 @@ having its own implementation.
 
 You can set the defaults for any combination of arguments:
 
-> defmodule MyModule do
-> def fun(a, b \\ 1, c, d \\ 2) do
-> a + b + c + d
-> end
-
+```elixir
+require 'redcarpet'
+markdown = Redcarpet.new("Hello World!")
+puts markdown.to_html
+```
 
 Always keep in mind that default values generate multiple functions of the same name
 with different arities. So the previous code generates three functions: MyModule.fun/2,
